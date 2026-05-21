@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sirdar 8322 · 아란 스웨터 완전 도안</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=DM+Mono:wght@400;500&display=swap');
+:root{
+  --cream:#f5f0e8;--warm:#faf7f2;--charcoal:#2c2825;--mid:#6b5f52;
+  --accent:#8b6f47;--cable:#c4dde8;--cable-b:#7aafc0;
+  --cross:#ddeedd;--cross-b:#7aaa8a;--twist:#e8d8f0;--twist-b:#a07ab8;
+  --t2bg:#fff8e8;--t2b:#c8a84b;
+  --rs:#fff;--ws:#f0ebe2;--cell:20px;
+  --done-bg:#3a3530;--done-text:#888;
+  --current-bg:#fff3b0;--current-border:#f0a500;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--cream);color:var(--charcoal);font-family:'Noto Serif KR',serif;padding:24px 14px;}
+.page{max-width:1500px;margin:0 auto;}
+
+nav{background:var(--charcoal);border-radius:8px;padding:10px 16px;margin-bottom:24px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+nav span{color:#aaa;font-size:.75rem;margin-right:4px;}
+nav a{color:#d4b896;font-size:.8rem;text-decoration:none;padding:3px 8px;border:1px solid #555;border-radius:4px;}
+nav a:hover{background:#444;}
+
+header{text-align:center;margin-bottom:28px;border-bottom:2px solid var(--accent);padding-bottom:18px;}
+header h1{font-size:1.7rem;letter-spacing:.08em;}
+header p{margin-top:6px;color:var(--mid);font-size:.85rem;}
+
+.sec-title{font-size:1.05rem;letter-spacing:.06em;color:var(--charcoal);margin:32px 0 12px;padding:8px 14px;border-left:5px solid var(--accent);background:var(--warm);border-radius:0 6px 6px 0;}
+.sub-title{font-size:.92rem;color:var(--mid);margin:20px 0 9px;padding-left:8px;border-left:3px solid var(--cable-b);}
+
+.info-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:9px;margin-bottom:18px;}
+.info-card{background:var(--warm);border:1px solid #d9cfbf;border-radius:6px;padding:10px 13px;}
+.info-card .lbl{font-size:.67rem;color:var(--mid);text-transform:uppercase;letter-spacing:.1em;margin-bottom:3px;}
+.info-card .val{font-size:.88rem;font-weight:600;}
+
+.size-tbl{width:100%;border-collapse:collapse;font-size:.78rem;margin-bottom:18px;}
+.size-tbl th{background:var(--charcoal);color:#fff;padding:6px 8px;text-align:center;}
+.size-tbl td{border:1px solid #d9cfbf;padding:5px 8px;text-align:center;background:var(--warm);}
+.size-tbl td.hl{background:#e8f0d8;font-weight:600;}
+
+.legend-wrap{background:var(--warm);border:1px solid #d9cfbf;border-radius:8px;padding:15px 17px;margin-bottom:22px;}
+.legend-wrap h3{font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-bottom:11px;}
+.legend-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:7px 16px;}
+.leg-item{display:flex;align-items:center;gap:9px;font-size:.77rem;}
+.sym{width:34px;height:20px;border:1px solid #bbb;display:flex;align-items:center;justify-content:center;font-family:'DM Mono',monospace;font-size:.67rem;flex-shrink:0;border-radius:2px;}
+.sym.K{background:#fff;}
+.sym.P{background:#fff;font-weight:700;color:#555;}
+.sym.T2{background:var(--t2bg);border-color:var(--t2b);}
+.sym.C4B,.sym.C4F{background:var(--cable);border-color:var(--cable-b);}
+.sym.C5{background:var(--cross);border-color:var(--cross-b);}
+.sym.C3B,.sym.C3F{background:var(--twist);border-color:var(--twist-b);}
+.sym.MS{background:#f0f0f0;}
+
+/* ── PROGRESS TRACKER ── */
+.tracker-box{
+  position:sticky;top:10px;z-index:100;
+  background:var(--charcoal);color:#fff;
+  border-radius:10px;padding:12px 16px;
+  margin-bottom:20px;
+  display:flex;flex-wrap:wrap;gap:12px;align-items:center;
+  box-shadow:0 4px 18px rgba(0,0,0,.35);
+}
+.tracker-box .t-label{font-size:.75rem;color:#aaa;letter-spacing:.07em;}
+.tracker-box .t-val{font-size:1.1rem;font-weight:700;color:#f0c070;}
+.tracker-section{display:flex;flex-direction:column;align-items:center;min-width:80px;}
+.current-info{display:flex;flex-direction:column;align-items:center;}
+.row-indicator{
+  background:#f0c070;color:var(--charcoal);
+  font-size:1.4rem;font-weight:700;
+  border-radius:8px;padding:2px 14px;
+  font-family:'DM Mono',monospace;
+}
+.direction-arrow{font-size:1.5rem;margin-top:2px;}
+.rs-arrow{color:#7dd87d;}
+.ws-arrow{color:#7ab8d8;}
+.tracker-btn{
+  background:#555;border:none;color:#ddd;
+  padding:5px 12px;border-radius:5px;cursor:pointer;
+  font-size:.8rem;font-family:inherit;
+  transition:background .15s;
+}
+.tracker-btn:hover{background:#777;}
+.tracker-btn.reset{background:#7a3030;}
+.tracker-btn.reset:hover{background:#a04040;}
+.repeat-counter{font-size:1.6rem;font-weight:700;color:#f0c070;font-family:'DM Mono',monospace;}
+.progress-bar-wrap{flex:1;min-width:140px;}
+.progress-bar{height:8px;background:#444;border-radius:4px;overflow:hidden;margin-top:4px;}
+.progress-fill{height:100%;background:linear-gradient(90deg,#f0c070,#d4a040);border-radius:4px;transition:width .3s;}
+
+/* ── CHART ── */
+.chart-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-bottom:6px;}
+table.chart{border-collapse:collapse;font-family:'DM Mono',monospace;font-size:10px;}
+table.chart td,table.chart th{
+  width:var(--cell);min-width:var(--cell);height:var(--cell);
+  border:1px solid #ccc;text-align:center;vertical-align:middle;
+  padding:0;cursor:default;transition:background .2s,color .2s;
+}
+/* row number */
+td.rn{background:var(--charcoal);color:#fff;font-size:9px;font-weight:600;width:22px;min-width:22px;border-color:var(--charcoal);}
+td.rn.ws{background:var(--mid);}
+/* checkbox cell */
+td.chk{width:22px;min-width:22px;background:var(--warm);border-color:#ccc;cursor:pointer;font-size:12px;}
+td.chk:hover{background:#e8e0d0;}
+/* arrow cell */
+td.arr{width:22px;min-width:22px;background:var(--warm);border:none;font-size:13px;text-align:center;}
+/* RS/WS row colors */
+tr.rs td{background:var(--rs);}
+tr.ws td{background:var(--ws);}
+/* stitch types */
+td.T2{background:var(--t2bg)!important;border-color:var(--t2b)!important;color:#7a5c00;font-size:8px;}
+td.C4B,td.C4F{background:var(--cable)!important;border-color:var(--cable-b)!important;color:#1a4d6b;font-size:8px;}
+td.C5{background:var(--cross)!important;border-color:var(--cross-b)!important;color:#1a4d2a;font-size:8px;}
+td.C3B,td.C3F{background:var(--twist)!important;border-color:var(--twist-b)!important;color:#3a1a5a;font-size:8px;}
+td.MS{background:#ececec!important;color:#aaa;}
+td.SL{border-left:3px solid var(--accent)!important;}
+td.SR{border-right:3px solid var(--accent)!important;}
+th.ch{background:var(--charcoal);color:#fff;font-size:8px;height:16px;}
+th.cl{background:var(--accent);color:#fff;font-size:7.5px;white-space:nowrap;padding:0 4px;}
+
+/* ── DONE ROW ── */
+tr.done-row td{
+  background:var(--done-bg)!important;
+  color:var(--done-text)!important;
+  text-decoration:line-through;
+  border-color:#555!important;
+}
+tr.done-row td.rn{background:#222!important;color:#666!important;}
+tr.done-row td.chk{background:#2a2520!important;color:#888!important;text-decoration:none;}
+tr.done-row td.arr{background:var(--done-bg)!important;}
+
+/* ── CURRENT ROW ── */
+tr.current-row td{
+  background:var(--current-bg)!important;
+  border-color:var(--current-border)!important;
+  box-shadow:inset 0 0 0 1px var(--current-border);
+}
+tr.current-row td.rn{background:#b07800!important;color:#fff!important;}
+tr.current-row td.chk{background:#ffe878!important;}
+tr.current-row td.T2{background:#f5de80!important;border-color:#c8a84b!important;color:#5a3c00;}
+tr.current-row td.C4B,tr.current-row td.C4F{background:#b8d8e8!important;}
+tr.current-row td.C5{background:#c8e8c8!important;}
+tr.current-row td.C3B,tr.current-row td.C3F{background:#dcc8ec!important;}
+tr.current-row td.MS{background:#e8e0a0!important;}
+tr.current-row td.arr{background:var(--current-bg)!important;}
+
+/* NOTE BOX */
+.note{background:var(--warm);border-left:4px solid var(--accent);padding:10px 14px;margin:12px 0;font-size:.79rem;line-height:1.8;color:var(--mid);border-radius:0 6px 6px 0;}
+.note strong{color:var(--charcoal);}
+.note ul{padding-left:17px;margin-top:5px;}
+.note li{margin-bottom:2px;}
+
+.written{background:var(--warm);border:1px solid #d9cfbf;border-radius:8px;padding:16px 20px;margin:12px 0;font-size:.81rem;line-height:2;}
+.written h4{font-size:.88rem;color:var(--accent);margin-bottom:9px;letter-spacing:.04em;}
+.written p{margin-bottom:7px;}
+.written .ri{font-family:'DM Mono',monospace;font-size:.77rem;background:#f5f0e8;padding:3px 7px;border-radius:3px;display:block;margin:3px 0;}
+
+.shape-tbl{width:100%;border-collapse:collapse;font-size:.77rem;margin:9px 0;}
+.shape-tbl th{background:var(--mid);color:#fff;padding:5px 7px;text-align:center;}
+.shape-tbl td{border:1px solid #d9cfbf;padding:4px 7px;text-align:center;background:var(--warm);}
+
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:-1px;position:relative;z-index:1;}
+.tab-btn{padding:6px 14px;font-size:.79rem;border:1px solid #d9cfbf;border-bottom:none;border-radius:6px 6px 0 0;background:var(--cream);cursor:pointer;font-family:'Noto Serif KR',serif;color:var(--mid);}
+.tab-btn.active{background:var(--warm);color:var(--charcoal);font-weight:600;border-color:#bbb;}
+.tab-panel{display:none;border:1px solid #bbb;border-radius:0 6px 6px 6px;padding:18px;background:var(--warm);}
+.tab-panel.active{display:block;}
+
+.size-bar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;align-items:center;}
+.size-bar span{font-size:.79rem;color:var(--mid);}
+.sz-btn{padding:4px 11px;font-size:.77rem;border:1px solid #bbb;border-radius:4px;cursor:pointer;font-family:inherit;background:var(--warm);color:var(--charcoal);}
+.sz-btn.on{background:var(--accent);color:#fff;border-color:var(--accent);}
+
+footer{text-align:center;margin-top:36px;font-size:.72rem;color:var(--mid);border-top:1px solid #d9cfbf;padding-top:14px;}
+</style>
+</head>
+<body>
+<div class="page">
+
+<nav>
+  <span>이동:</span>
+  <a href="#sizes">사이즈</a>
+  <a href="#legend">기호</a>
+  <a href="#pattern">무늬패턴</a>
+  <a href="#back">뒷판</a>
+  <a href="#front-rn">앞판(라운드)</a>
+  <a href="#front-vn">앞판(V넥)</a>
+  <a href="#sleeve">소매</a>
+  <a href="#neck">목밴드</a>
+  <a href="#makeup">마무리</a>
+</nav>
+
+<header>
+  <h1>SIRDAR 8322 · 아란 스웨터 완전 도안</h1>
+  <p>Aran Sweaters · 전 사이즈 · 라운드넥 &amp; V넥</p>
+</header>
+
+<!-- ══ STICKY PROGRESS TRACKER ══ -->
+<div class="tracker-box" id="tracker">
+  <div class="tracker-section">
+    <div class="t-label">현재 단</div>
+    <div class="row-indicator" id="tr-row">1</div>
+    <div class="direction-arrow" id="tr-arrow">→</div>
+  </div>
+  <div class="tracker-section">
+    <div class="t-label">반복 횟수</div>
+    <div class="repeat-counter" id="tr-rep">1</div>
+    <div class="t-label">회차</div>
+  </div>
+  <div class="tracker-section progress-bar-wrap">
+    <div class="t-label">이번 회차 진행</div>
+    <div class="progress-bar"><div class="progress-fill" id="tr-prog" style="width:0%"></div></div>
+    <div style="font-size:.72rem;color:#aaa;margin-top:4px;" id="tr-prog-txt">0 / 24단</div>
+  </div>
+  <div class="tracker-section">
+    <div class="t-label">현재 섹션</div>
+    <div style="font-size:.82rem;color:#d4b896;" id="tr-section">—</div>
+  </div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+    <button class="tracker-btn reset" onclick="resetAll()">전체 초기화</button>
+  </div>
+</div>
+
+<!-- ══ SIZES ══ -->
+<div id="sizes">
+<div class="sec-title">📐 사이즈 & 재료</div>
+<div style="overflow-x:auto">
+<table class="size-tbl">
+  <thead><tr>
+    <th>항목</th><th>S 61/66cm</th><th>M 71/76cm</th><th>L 81/86cm</th>
+    <th class="hl">XL 91/97cm</th><th>2XL 102/107cm</th><th>3XL 112/117cm</th>
+  </tr></thead>
+  <tbody>
+    <tr><td>완성 가슴둘레</td><td>76cm</td><td>86cm</td><td>97cm</td><td class="hl">107cm</td><td>117cm</td><td>127cm</td></tr>
+    <tr><td>전체 길이</td><td>42cm</td><td>52cm</td><td>58cm</td><td class="hl">62cm</td><td>73cm</td><td>76cm</td></tr>
+    <tr><td>소매 길이</td><td>33cm</td><td>41cm</td><td>46cm</td><td class="hl">46cm</td><td>50cm</td><td>52cm</td></tr>
+    <tr><td>몸판 캐스트온</td><td>83코</td><td>91코</td><td>101코</td><td class="hl">111코</td><td>119코</td><td>129코</td></tr>
+    <tr><td>리브 후 코수</td><td>93코</td><td>101코</td><td>111코</td><td class="hl">121코</td><td>129코</td><td>139코</td></tr>
+    <tr><td>소매 캐스트온</td><td>41코</td><td>43코</td><td>47코</td><td class="hl">49코</td><td>51코</td><td>55코</td></tr>
+    <tr><td>소매 리브 후</td><td>47코</td><td>49코</td><td>53코</td><td class="hl">55코</td><td>57코</td><td>61코</td></tr>
+    <tr><td>실 (라운드넥·Denim Sport)</td><td>3볼</td><td>4볼</td><td>5볼</td><td class="hl">6볼</td><td>7볼</td><td>8볼</td></tr>
+    <tr><td>실 (V넥·Denim Sport)</td><td>3볼</td><td>4볼</td><td>5볼</td><td class="hl">6볼</td><td>6볼</td><td>7볼</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="note">
+  <strong>재료:</strong> 5mm 바늘(몸판), 4mm 바늘(리브/목밴드), 돗바늘, 케이블 바늘, 코걸이<br>
+  <strong>게이지:</strong> 더블 모스 스티치 기준 18코 × 24단 = 10cm (5mm 바늘)<br>
+  <strong>패턴 패널:</strong> 43코 = 15cm / 게이지가 맞지 않으면 바늘 호수를 조절하세요
+</div>
+</div>
+
+<!-- ══ LEGEND ══ -->
+<div id="legend">
+<div class="sec-title">🔣 기호 범례</div>
+<div class="legend-wrap">
+  <div class="legend-grid">
+    <div class="leg-item"><div class="sym K">□</div><span><b>K</b> — RS 겉뜨기 / WS 안뜨기</span></div>
+    <div class="leg-item"><div class="sym P">─</div><span><b>P</b> — RS 안뜨기 / WS 겉뜨기</span></div>
+    <div class="leg-item"><div class="sym T2">T2</div><span><b>T2</b> — 꼬아뜨기: 2번째코 뒤쪽 겉뜨기→1번째코 겉뜨기→함께 빼기 (2코)</span></div>
+    <div class="leg-item"><div class="sym C4B">C4B</div><span><b>C4B</b> — 2코 뒤CN에 쉬고 k2, CN에서 k2 (4코)</span></div>
+    <div class="leg-item"><div class="sym C4F">C4F</div><span><b>C4F</b> — 2코 앞CN에 쉬고 k2, CN에서 k2 (4코)</span></div>
+    <div class="leg-item"><div class="sym C5">C5</div><span><b>C5</b> — 2코 앞CN에 쉬고 k2,p1, CN에서 k2 (5코)</span></div>
+    <div class="leg-item"><div class="sym C3B">C3B</div><span><b>C3B</b> — 1코 뒤CN에 쉬고 k2, CN에서 p1 (3코)</span></div>
+    <div class="leg-item"><div class="sym C3F">C3F</div><span><b>C3F</b> — 2코 앞CN에 쉬고 p1, CN에서 k2 (3코)</span></div>
+    <div class="leg-item"><div class="sym MS">▪</div><span><b>MS</b> — 더블 모스 스티치 (측면)</span></div>
+  </div>
+  <div style="margin-top:11px;font-size:.76rem;color:var(--mid);">
+    🟡 노란 배경 = 지금 뜨는 단 &nbsp;|&nbsp; ⬛ 어두운 줄 = 완료한 단 &nbsp;|&nbsp;
+    홀수단(RS) <span style="color:#7dd87d">→ 오른→왼</span> &nbsp;|&nbsp; 짝수단(WS) <span style="color:#7ab8d8">← 왼→오른</span>
+  </div>
+</div>
+</div>
+
+<!-- ══ PATTERN PANEL ══ -->
+<div id="pattern">
+<div class="sec-title">🧶 기본 무늬 패턴 (1~24단 반복)</div>
+<div class="note">
+  <strong>패널 구성 (43코):</strong> p2, T2, p2, [C4B or k4], p2, T2, [중앙 15코], T2, p2, [C4F or k4], p2, T2, p2<br>
+  <strong>케이블 교차 단(RS):</strong> 1·5·9·13·17·21단에서 C4B/C4F 교차 / 나머지는 k4<br>
+  <strong>다이아몬드:</strong> 7~23단에서 C3B/C3F로 중앙 다이아몬드 형성
+</div>
+<div id="pattern-size-bar" class="size-bar"><span>차트 없음 (순수 패널 43코 표시)</span></div>
+<div class="chart-wrap">
+<table class="chart" id="patternTable">
+<thead><tr>
+  <th class="ch" style="width:26px">체크</th>
+  <th class="ch" style="width:22px">단</th>
+  <th class="ch" style="width:20px">↕</th>
+  <th class="cl" colspan="43">패널 43코 (RS 기준)</th>
+  <th class="ch" style="width:22px">단</th>
+</tr></thead>
+<tbody id="patternBody"></tbody>
+</table>
+</div>
+</div>
+
+<!-- ══ BACK ══ -->
+<div id="back">
+<div class="sec-title">🔙 뒷판 (Back) — 전 사이즈</div>
+<div class="note">
+  <strong>코 구성 (XL 기준 121코):</strong> 왼쪽 모스 13코 + 패널A 43코 + 중앙 모스 9코 + 패널B 43코 + 오른쪽 모스 13코<br>
+  <strong>몸판 길이까지 반복:</strong> S=21cm / M=30cm / L=35cm / XL=38cm / 2XL=44cm / 3XL=45cm<br>
+  <strong>래글런 코막음:</strong> 양쪽 S/M/L=5코, XL/2XL/3XL=6코 / 이후 양끝 감소
+</div>
+<div id="back-size-bar" class="size-bar"></div>
+<div class="chart-wrap">
+<table class="chart" id="backTable">
+<thead><tr>
+  <th class="ch" style="width:26px">체크</th>
+  <th class="ch" style="width:22px">단</th>
+  <th class="ch" style="width:20px">↕</th>
+  <th class="cl" id="bk-lh">왼쪽 모스</th>
+  <th class="cl" colspan="43">패널 A (43코)</th>
+  <th class="cl" id="bk-mh">중앙 모스</th>
+  <th class="cl" colspan="43">패널 B (43코)</th>
+  <th class="cl" id="bk-rh">오른쪽 모스</th>
+  <th class="ch" style="width:22px">단</th>
+</tr></thead>
+<tbody id="backBody"></tbody>
+</table>
+</div>
+</div>
+
+<!-- ══ FRONT RN ══ -->
+<div id="front-rn">
+<div class="sec-title">👕 앞판 — 라운드넥 (Round Neck Front)</div>
+<div class="note">뒷판 래글런 감소 ** 표시까지 동일 → 이후 목선 분리</div>
+<table class="shape-tbl">
+  <thead><tr><th>사이즈</th><th>S</th><th>M</th><th>L</th><th>XL</th><th>2XL</th><th>3XL</th></tr></thead>
+  <tbody>
+    <tr><td>목선 분리 전 코수</td><td>35</td><td>37</td><td>41</td><td>43</td><td>47</td><td>49</td></tr>
+    <tr><td>왼쪽 어깨</td><td>12</td><td>12</td><td>13</td><td>13</td><td>13</td><td>13</td></tr>
+    <tr><td>앞 목 홀더</td><td>11</td><td>13</td><td>15</td><td>17</td><td>21</td><td>23</td></tr>
+    <tr><td>오른쪽 어깨</td><td>12</td><td>12</td><td>13</td><td>13</td><td>13</td><td>13</td></tr>
+  </tbody>
+</table>
+<div class="written">
+  <h4>라운드넥 목선 서술 도안</h4>
+  <p><strong>왼쪽 목선:</strong></p>
+  <span class="ri">RS: k1, sl1, k1, psso, 무늬대로 9[9:10:10:10:10]코, k2tog → 뒤집기</span>
+  <span class="ri">나머지 23[25:28:30:34:36]코 홀더</span>
+  <span class="ri">WS: 무늬대로 끝 2코 앞, p2</span>
+  <span class="ri">래글런(격단)+목선(매단) 동시 5단 감소 → 3[3:4:4:4:4]코</span>
+  <span class="ri">래글런만 1[1:3:3:3:3]단 → 3코 → k1,sl1,k1,psso → p2tog → 실 자르기</span>
+  <p style="margin-top:9px"><strong>오른쪽 목선:</strong></p>
+  <span class="ri">홀더 11[13:15:17:21:23]코 이동, 나머지에 실 연결: 무늬대로, k2tog, k1</span>
+  <span class="ri">WS: p2, 무늬대로 → 왼쪽 대칭으로 마무리</span>
+</div>
+</div>
+
+<!-- ══ FRONT VN ══ -->
+<div id="front-vn">
+<div class="sec-title">📐 앞판 — V넥 (V-Neck Front)</div>
+<div class="note">V넥 뒷판은 라운드넥 뒷판과 동일(****까지 후 코막음). 앞판만 다름.</div>
+<table class="shape-tbl">
+  <thead><tr><th>사이즈</th><th>S</th><th>M</th><th>L</th><th>XL</th><th>2XL</th><th>3XL</th></tr></thead>
+  <tbody>
+    <tr><td>래글런 6단 후</td><td>67</td><td>75</td><td>85</td><td>93</td><td>101</td><td>111</td></tr>
+    <tr><td>왼쪽 반</td><td>31</td><td>35</td><td>40</td><td>44</td><td>48</td><td>53</td></tr>
+    <tr><td>중심코 (안전핀)</td><td colspan="6" style="text-align:center">1코</td></tr>
+    <tr><td>오른쪽 반</td><td>31</td><td>35</td><td>40</td><td>44</td><td>48</td><td>53</td></tr>
+  </tbody>
+</table>
+<div class="written">
+  <h4>V넥 목선 서술 도안</h4>
+  <span class="ri">분리단(RS): k1, sl1, k1, psso, 무늬대로 28[32:37:41:45:50]코, k2tog → 뒤집기</span>
+  <span class="ri">WS: 무늬대로 끝 3코 앞, p2togtbl, p1</span>
+  <span class="ri">래글런 매단+목선 격단 동시 8[8:8:12:12:12]단 → 18[22:27:25:29:34]코</span>
+  <span class="ri">추가 감소 (M:2단 / L:8단4단목선 / XL:8단4단목선 / 2XL:2단 / 3XL:4단)</span>
+  <span class="ri">래글런 격단+목선 4단마다: 17[19:17:13:27:29]단 → 4[4:3:4:5:6]코</span>
+  <span class="ri">래글런만 3[3:1:3:5:7]단 → 3코 → k1,sl1,k1,psso → p2tog → 실 자르기</span>
+  <p style="margin-top:9px"><strong>오른쪽 반:</strong> 첫코 안전핀, 나머지에 실 연결 후 왼쪽 대칭으로</p>
+</div>
+</div>
+
+<!-- ══ SLEEVE ══ -->
+<div id="sleeve">
+<div class="sec-title">🧤 소매 (Sleeves) — 전 사이즈</div>
+<table class="shape-tbl">
+  <thead><tr><th>단계</th><th>S</th><th>M</th><th>L</th><th>XL</th><th>2XL</th><th>3XL</th></tr></thead>
+  <tbody>
+    <tr><td>리브 후 코수</td><td>47</td><td>49</td><td>53</td><td>55</td><td>57</td><td>61</td></tr>
+    <tr><td>1차 늘림 간격</td><td>6단</td><td>6단</td><td>4단</td><td>4단</td><td>4단</td><td>4단</td></tr>
+    <tr><td>1차 늘림 후</td><td>55</td><td>55</td><td>61</td><td>69</td><td>87</td><td>89</td></tr>
+    <tr><td>2차 늘림 간격</td><td>8단</td><td>8단</td><td>6단</td><td>6단</td><td>6단</td><td>6단</td></tr>
+    <tr><td>최종 소매 코수</td><td>65</td><td>71</td><td>85</td><td>89</td><td>99</td><td>103</td></tr>
+    <tr><td>래글런 코막음(양쪽)</td><td>5코</td><td>5코</td><td>5코</td><td>6코</td><td>6코</td><td>6코</td></tr>
+    <tr><td>최종 남은 코</td><td>15</td><td>19</td><td>19</td><td>19</td><td>23</td><td>23</td></tr>
+  </tbody>
+</table>
+<div id="sleeve-size-bar" class="size-bar"></div>
+<div class="chart-wrap">
+<table class="chart" id="sleeveTable">
+<thead><tr>
+  <th class="ch" style="width:26px">체크</th>
+  <th class="ch" style="width:22px">단</th>
+  <th class="ch" style="width:20px">↕</th>
+  <th class="cl" id="sl-lh">왼쪽 모스</th>
+  <th class="cl" colspan="43">패널 (43코)</th>
+  <th class="cl" id="sl-rh">오른쪽 모스</th>
+  <th class="ch" style="width:22px">단</th>
+</tr></thead>
+<tbody id="sleeveBody"></tbody>
+</table>
+</div>
+</div>
+
+<!-- ══ NECK ══ -->
+<div id="neck">
+<div class="sec-title">🪢 목밴드 (Neckband)</div>
+<div class="tabs">
+  <button class="tab-btn active" onclick="showTab('rn-neck',this)">라운드넥</button>
+  <button class="tab-btn" onclick="showTab('rn-roll',this)">라운드넥+롤</button>
+  <button class="tab-btn" onclick="showTab('vn-neck',this)">V넥</button>
+</div>
+<div id="rn-neck" class="tab-panel active">
+  <table class="shape-tbl" style="margin-bottom:10px">
+    <thead><tr><th>구역</th><th>S</th><th>M</th><th>L</th><th>XL</th><th>2XL</th><th>3XL</th></tr></thead>
+    <tbody>
+      <tr><td>왼쪽 소매</td><td>11</td><td>15</td><td>15</td><td>15</td><td>19</td><td>19</td></tr>
+      <tr><td>왼쪽 목선</td><td>10</td><td>10</td><td>12</td><td>12</td><td>12</td><td>12</td></tr>
+      <tr><td>앞 홀더(감소 후)</td><td>8</td><td>9</td><td>9</td><td>11</td><td>13</td><td>15</td></tr>
+      <tr><td>오른쪽 목선</td><td>9</td><td>9</td><td>11</td><td>11</td><td>11</td><td>11</td></tr>
+      <tr><td>오른쪽 소매</td><td>11</td><td>15</td><td>15</td><td>15</td><td>19</td><td>19</td></tr>
+      <tr><td>뒷 홀더</td><td>19</td><td>21</td><td>23</td><td>25</td><td>29</td><td>31</td></tr>
+      <tr><td><b>합계</b></td><td><b>67</b></td><td><b>79</b></td><td><b>87</b></td><td><b>91</b></td><td><b>107</b></td><td><b>111</b></td></tr>
+    </tbody>
+  </table>
+  <div class="written">
+    <span class="ri">4mm 바늘, RS 보며 코 줍기 → 1×1 리브 2번째단부터 15[15:19:19:19:19]단</span>
+    <span class="ri">느슨하게 코막음 → 반으로 접어 WS에 슬립스티치 고정 (크루넥)</span>
+  </div>
+</div>
+<div id="rn-roll" class="tab-panel">
+  <div class="written">
+    <h4>라운드넥 + 롤넥</h4>
+    <span class="ri">코 줍기 동일 → 1×1 리브 5[5:7:7:7:7]단</span>
+    <span class="ri">겉단·안단 각 3회 (메리야스 6단) → 느슨하게 겉뜨기로 코막음</span>
+    <span class="ri">솔기 연결 시 메리야스 부분 뒤집어서 꿰매기</span>
+  </div>
+</div>
+<div id="vn-neck" class="tab-panel">
+  <table class="shape-tbl" style="margin-bottom:10px">
+    <thead><tr><th>구역</th><th>S</th><th>M</th><th>L</th><th>XL</th><th>2XL</th><th>3XL</th></tr></thead>
+    <tbody>
+      <tr><td>왼쪽 소매</td><td>13</td><td>17</td><td>17</td><td>17</td><td>21</td><td>21</td></tr>
+      <tr><td>왼쪽 목선</td><td>30</td><td>34</td><td>36</td><td>38</td><td>48</td><td>54</td></tr>
+      <tr><td>중심코(안전핀)</td><td colspan="6">1코</td></tr>
+      <tr><td>오른쪽 목선</td><td>31</td><td>35</td><td>37</td><td>39</td><td>49</td><td>55</td></tr>
+      <tr><td>오른쪽 소매</td><td>13</td><td>17</td><td>17</td><td>17</td><td>21</td><td>21</td></tr>
+      <tr><td>뒷 홀더</td><td>19</td><td>21</td><td>23</td><td>25</td><td>29</td><td>31</td></tr>
+      <tr><td><b>합계</b></td><td><b>107</b></td><td><b>125</b></td><td><b>131</b></td><td><b>137</b></td><td><b>169</b></td><td><b>183</b></td></tr>
+    </tbody>
+  </table>
+  <div class="written">
+    <span class="ri">1×1 리브 1단부터: V 중심 3코에서 매 2단마다 더블 감소</span>
+    <span class="ri">WS감소: 중심 앞 2코 purlwise 슬립→p1→슬립코 덮어씌우기</span>
+    <span class="ri">RS감소: 중심 앞 2코 knitwise 슬립→k1→슬립코 덮어씌우기</span>
+    <span class="ri">총 5단 반복 → 93[111:117:123:155:169]코 → 리브로 코막음</span>
+  </div>
+</div>
+</div>
+
+<!-- ══ MAKE UP ══ -->
+<div id="makeup">
+<div class="sec-title">✂️ 마무리 (To Make Up)</div>
+<div class="written">
+  <h4>라운드넥</h4>
+  <p>① 왼쪽 뒤 래글런 + 목밴드 솔기 연결 (롤넥은 뒤집어 꿰매기)</p>
+  <p>② 목밴드 반으로 접어 WS에 슬립스티치로 느슨하게 고정</p>
+  <p>③ 옆선 + 소매 솔기 연결 → 핀아웃 → 젖은 천 덮기 → 자연건조</p>
+  <h4 style="margin-top:12px">V넥</h4>
+  <p>① 왼쪽 뒤 래글런 + 목밴드 솔기 연결</p>
+  <p>② 옆선 + 소매 솔기 → 핀아웃 → 젖은 천 → 자연건조</p>
+</div>
+</div>
+
+<footer>
+  Sirdar 8322 · 도안 차트 변환: claude.ai · 원본 © Sirdar Spinning Ltd. · 개인 사용 전용<br>
+  <span style="font-size:.7rem;margin-top:4px;display:block">
+    GitHub Pages 업로드: github.com → New repository → Upload files → Settings → Pages → Deploy from branch(main) → 저장
+  </span>
+</footer>
+</div>
+
+<script>
+// ════════════════════════════════════════════════
+//  STITCH DATA
+// ════════════════════════════════════════════════
+const K  ={t:'□',c:'K'}, P={t:'─',c:'P'};
+const T2 ={t:'T2',c:'T2'}, C4B={t:'C4B',c:'C4B'}, C4F={t:'C4F',c:'C4F'};
+const C5 ={t:'C5',c:'C5'}, C3B={t:'C3B',c:'C3B'}, C3F={t:'C3F',c:'C3F'};
+const ks=n=>Array(n).fill(K), ps=n=>Array(n).fill(P);
+
+// Center 15 sts (RS view)
+const CTR={
+  1:[...ps(5),C5,...ps(5)],
+  2:[...ps(5),...ks(2),P,...ks(2),...ps(5)],
+  3:[...ps(5),...ks(2),P,...ks(2),...ps(5)],
+  4:[...ps(5),...ks(2),P,...ks(2),...ps(5)],
+  5:[...ps(5),C5,...ps(5)],
+  6:[...ps(5),...ks(2),P,...ks(2),...ps(5)],
+  7:[...ps(4),C3B,K,C3F,...ps(4)],
+  8:[...ps(4),...ks(2),K,P,K,...ks(2),...ps(4)],
+  9:[...ps(3),C3B,K,P,K,C3F,...ps(3)],
+  10:[...ps(3),...ks(2),K,P,K,P,K,...ks(2),...ps(3)],
+  11:[...ps(2),C3B,K,P,K,P,K,C3F,...ps(2)],
+  12:[...ps(2),...ks(2),P,K,P,K,P,...ks(2),...ps(2)],
+  13:[P,C3B,K,P,K,P,K,P,K,C3F,P],
+  14:[P,...ks(2),P,K,P,K,P,...ks(2),P],
+  15:[P,...ks(2),K,P,K,P,K,...ks(2),P],
+  16:[P,...ks(2),P,K,P,K,P,...ks(2),P],
+  17:[P,C3F,K,P,K,P,K,P,K,C3B,P],
+  18:[...ps(2),...ks(2),P,K,P,K,P,...ks(2),...ps(2)],
+  19:[...ps(2),C3F,K,P,K,P,K,C3B,...ps(2)],
+  20:[...ps(3),...ks(2),K,P,K,P,K,...ks(2),...ps(3)],
+  21:[...ps(3),C3F,K,P,K,C3B,...ps(3)],
+  22:[...ps(4),...ks(2),K,P,K,...ks(2),...ps(4)],
+  23:[...ps(4),C3F,K,C3B,...ps(4)],
+  24:[...ps(5),...ks(2),P,...ks(2),...ps(5)],
+};
+const cableRows=new Set([1,5,9,13,17,21]);
+
+function panelRS(row){
+  const ctr=CTR[row]||CTR[1];
+  const cab=cableRows.has(row);
+  return[...ps(2),T2,...ps(2),...(cab?[C4B]:ks(4)),...ps(2),T2,...ctr,T2,...ps(2),...(cab?[C4F]:ks(4)),...ps(2),T2,...ps(2)];
+}
+function panelWS(row){
+  return panelRS(row).map(s=>s===K?P:s===P?K:s);
+}
+function mossRS(row,col){const r=row%2,c=col%2;return(r===1)?(c===1?K:P):(c===1?P:K);}
+function mossWS(row,col){const r=row%2,c=col%2;return(r===0)?(c===1?K:P):(c===1?P:K);}
+
+// ════════════════════════════════════════════════
+//  PROGRESS STATE  (localStorage)
+// ════════════════════════════════════════════════
+const STORE_KEY='sirdar8322_progress_v2';
+let state={};
+
+function loadState(){
+  try{ state=JSON.parse(localStorage.getItem(STORE_KEY)||'{}'); }
+  catch(e){ state={}; }
+}
+function saveState(){
+  localStorage.setItem(STORE_KEY,JSON.stringify(state));
+}
+function getKey(tableId,row){ return tableId+'_r'+row; }
+
+function setDone(tableId,row,done){
+  state[getKey(tableId,row)]=done;
+  saveState();
+  applyRowState(tableId,row);
+  updateTracker();
+}
+function isDone(tableId,row){ return !!state[getKey(tableId,row)]; }
+
+// ════════════════════════════════════════════════
+//  TRACKER
+// ════════════════════════════════════════════════
+// activeTable: which table's tracker is shown
+let activeTable='patternTable';
+const tableLabels={
+  patternTable:'무늬 패턴',
+  backTable:'뒷판',
+  sleeveTable:'소매'
+};
+
+function updateTracker(){
+  // find last done row in activeTable (rows go 24→1 in DOM, but row numbers 1..24 = the pattern rows)
+  // We stored by row NUMBER (1-24)
+  let lastDone=0;
+  for(let r=1;r<=24;r++){
+    if(isDone(activeTable,r)) lastDone=r;
+  }
+  const currentRow = lastDone<24 ? lastDone+1 : 24;
+  const isRS = currentRow%2===1;
+  const repsDone = Math.floor(lastDone/24);  // full repeats (0-indexed when none done)
+  const inRepRow = lastDone%24;
+
+  document.getElementById('tr-row').textContent = currentRow;
+  document.getElementById('tr-rep').textContent = repsDone+1;
+
+  const arrowEl=document.getElementById('tr-arrow');
+  if(isRS){
+    arrowEl.textContent='→ RS (겉면)';
+    arrowEl.className='direction-arrow rs-arrow';
+  } else {
+    arrowEl.textContent='← WS (안면)';
+    arrowEl.className='direction-arrow ws-arrow';
+  }
+
+  const pct=Math.round((inRepRow/24)*100);
+  document.getElementById('tr-prog').style.width=pct+'%';
+  document.getElementById('tr-prog-txt').textContent=inRepRow+' / 24단';
+  document.getElementById('tr-section').textContent=tableLabels[activeTable]||activeTable;
+}
+
+function setActiveTable(tid){
+  activeTable=tid;
+  updateTracker();
+}
+
+// ════════════════════════════════════════════════
+//  ROW STATE APPLY
+// ════════════════════════════════════════════════
+function applyRowState(tableId,row){
+  const tr=document.querySelector(`#${tableId} tr[data-row="${row}"]`);
+  if(!tr) return;
+  const done=isDone(tableId,row);
+  tr.classList.toggle('done-row',done);
+  const chk=tr.querySelector('.chk-icon');
+  if(chk) chk.textContent=done?'✅':'☐';
+  // current row highlight: next undone row
+  highlightCurrentInTable(tableId);
+}
+
+function highlightCurrentInTable(tableId){
+  const tbody=document.querySelector(`#${tableId} tbody`);
+  if(!tbody) return;
+  // find the first (lowest row number) not done
+  let firstUndone=null;
+  for(let r=1;r<=24;r++){
+    if(!isDone(tableId,r)){ firstUndone=r; break; }
+  }
+  tbody.querySelectorAll('tr[data-row]').forEach(tr=>{
+    const r=parseInt(tr.dataset.row);
+    tr.classList.toggle('current-row', r===firstUndone && !isDone(tableId,r));
+  });
+}
+
+function applyAllStates(tableId){
+  for(let r=1;r<=24;r++) applyRowState(tableId,r);
+  highlightCurrentInTable(tableId);
+}
+
+// ════════════════════════════════════════════════
+//  RENDER CHART
+// ════════════════════════════════════════════════
+function cellHTML(s,extra=''){
+  return `<td class="${s.c||'K'}${extra}">${s.t||''}</td>`;
+}
+
+function buildTableHTML(tbodyId, tableId, mossLeft, mossCenter, mossRight){
+  const tbody=document.getElementById(tbodyId);
+  if(!tbody) return;
+  let html='';
+  for(let row=24;row>=1;row--){
+    const isRS=row%2===1;
+    const trCls=isRS?'rs':'ws';
+    const pnl=isRS?panelRS(row):panelWS(row);
+    const mFn=isRS?mossRS:mossWS;
+    const arrowHTML=isRS
+      ?`<td class="arr rs-arrow" title="RS: 오른→왼 읽기">→</td>`
+      :`<td class="arr ws-arrow" title="WS: 왼→오른 읽기">←</td>`;
+    const rnCls=isRS?'rn':'rn ws';
+
+    let cells='';
+    // left moss
+    for(let i=0;i<mossLeft;i++) cells+=`<td class="MS">${mFn(row,i).t}</td>`;
+    // panel A
+    pnl.forEach((s,i)=>{
+      const sl=i===0?' SL':'', sr=i===42?' SR':'';
+      cells+=cellHTML(s,sl+sr);
+    });
+    // center moss + panel B
+    if(mossCenter>0){
+      for(let i=0;i<mossCenter;i++) cells+=`<td class="MS">${mFn(row,i).t}</td>`;
+      pnl.forEach((s,i)=>{
+        const sl=i===0?' SL':'', sr=i===42?' SR':'';
+        cells+=cellHTML(s,sl+sr);
+      });
+    }
+    // right moss
+    for(let i=0;i<mossRight;i++) cells+=`<td class="MS">${mFn(row,i).t}</td>`;
+
+    html+=`<tr class="${trCls}" data-row="${row}" data-table="${tableId}" onclick="rowClick(this)">
+      <td class="chk" title="클릭하여 완료 표시"><span class="chk-icon">☐</span></td>
+      <td class="${rnCls}">${row}</td>
+      ${arrowHTML}
+      ${cells}
+      <td class="${rnCls}">${row}</td>
+    </tr>`;
+  }
+  tbody.innerHTML=html;
+  applyAllStates(tableId);
+}
+
+function rowClick(tr){
+  const row=parseInt(tr.dataset.row);
+  const tid=tr.dataset.table;
+  const wasDone=isDone(tid,row);
+  setDone(tid,row,!wasDone);
+  if(!wasDone) setActiveTable(tid);
+  updateTracker();
+}
+
+// ════════════════════════════════════════════════
+//  SIZE CONFIGS
+// ════════════════════════════════════════════════
+const backSizes={
+  'S':{left:1,center:5,right:1},
+  'M':{left:5,center:5,right:5},
+  'L':{left:9,center:9,right:9},
+  'XL':{left:13,center:9,right:13},
+  '2XL':{left:15,center:13,right:15},
+  '3XL':{left:19,center:17,right:19},
+};
+const sleeveSizes={
+  'S':{left:2,center:0,right:2},
+  'M':{left:2,center:0,right:2},
+  'L':{left:4,center:0,right:4},
+  'XL':{left:6,center:0,right:6},
+  '2XL':{left:6,center:0,right:6},
+  '3XL':{left:8,center:0,right:8},
+};
+
+let curBack='XL', curSleeve='XL';
+
+function makeSizeBar(barId, configs, getCur, onSelect){
+  const bar=document.getElementById(barId);
+  if(!bar) return;
+  bar.innerHTML='<span>사이즈 선택: </span>';
+  Object.keys(configs).forEach(s=>{
+    const btn=document.createElement('button');
+    btn.className='sz-btn'+(s===getCur()?' on':'');
+    btn.textContent=s;
+    btn.onclick=()=>{
+      bar.querySelectorAll('.sz-btn').forEach(b=>b.classList.remove('on'));
+      btn.classList.add('on');
+      onSelect(s);
+    };
+    bar.appendChild(btn);
+  });
+}
+
+function rebuildBack(size){
+  curBack=size;
+  const cfg=backSizes[size];
+  document.getElementById('bk-lh').textContent=`왼쪽 모스(${cfg.left}코)`;
+  document.getElementById('bk-mh').textContent=`중앙 모스(${cfg.center}코)`;
+  document.getElementById('bk-rh').textContent=`오른쪽 모스(${cfg.right}코)`;
+  buildTableHTML('backBody','backTable',cfg.left,cfg.center,cfg.right);
+}
+function rebuildSleeve(size){
+  curSleeve=size;
+  const cfg=sleeveSizes[size];
+  document.getElementById('sl-lh').textContent=`왼쪽 모스(${cfg.left}코)`;
+  document.getElementById('sl-rh').textContent=`오른쪽 모스(${cfg.right}코)`;
+  buildTableHTML('sleeveBody','sleeveTable',cfg.left,0,cfg.right);
+}
+
+// pattern chart (43sts only)
+function buildPatternChart(){
+  const tbody=document.getElementById('patternBody');
+  if(!tbody) return;
+  let html='';
+  for(let row=24;row>=1;row--){
+    const isRS=row%2===1;
+    const pnl=isRS?panelRS(row):panelWS(row);
+    const arrowHTML=isRS
+      ?`<td class="arr rs-arrow">→</td>`
+      :`<td class="arr ws-arrow">←</td>`;
+    const rnCls=isRS?'rn':'rn ws';
+    let cells=pnl.map((s,i)=>{
+      const sl=i===0?' SL':'',sr=i===42?' SR':'';
+      return cellHTML(s,sl+sr);
+    }).join('');
+    html+=`<tr class="${isRS?'rs':'ws'}" data-row="${row}" data-table="patternTable" onclick="rowClick(this)">
+      <td class="chk"><span class="chk-icon">☐</span></td>
+      <td class="${rnCls}">${row}</td>
+      ${arrowHTML}
+      ${cells}
+      <td class="${rnCls}">${row}</td>
+    </tr>`;
+  }
+  tbody.innerHTML=html;
+  applyAllStates('patternTable');
+}
+
+// ════════════════════════════════════════════════
+//  RESET
+// ════════════════════════════════════════════════
+function resetAll(){
+  if(!confirm('모든 진행 상황을 초기화할까요?')) return;
+  localStorage.removeItem(STORE_KEY);
+  state={};
+  ['patternTable','backTable','sleeveTable'].forEach(tid=>{
+    applyAllStates(tid);
+  });
+  updateTracker();
+}
+
+// ════════════════════════════════════════════════
+//  TAB
+// ════════════════════════════════════════════════
+function showTab(id,btn){
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if(btn) btn.classList.add('active');
+}
+
+// ════════════════════════════════════════════════
+//  INIT
+// ════════════════════════════════════════════════
+loadState();
+buildPatternChart();
+makeSizeBar('back-size-bar', backSizes, ()=>curBack, s=>{ rebuildBack(s); });
+makeSizeBar('sleeve-size-bar', sleeveSizes, ()=>curSleeve, s=>{ rebuildSleeve(s); });
+rebuildBack('XL');
+rebuildSleeve('XL');
+updateTracker();
+</script>
+</body>
+</html>
